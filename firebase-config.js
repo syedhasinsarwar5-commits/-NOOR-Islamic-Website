@@ -1,10 +1,17 @@
-// Firebase Console থেকে নিজের Web App config কপি করে এখানে বসান.
-// এই ফাইলের আসল config public repository-তে রাখার আগে Firebase security rules ও domain restrictions ঠিক করুন.
-export const firebaseConfig = {
-  apiKey: "PASTE_YOUR_FIREBASE_API_KEY",
-  authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
-  projectId: "PASTE_YOUR_PROJECT_ID",
-  storageBucket: "PASTE_YOUR_PROJECT.appspot.com",
-  messagingSenderId: "PASTE_YOUR_SENDER_ID",
-  appId: "PASTE_YOUR_APP_ID"
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAQiNYK2Wr1KVfnICUuZHTpEDQeLLI4qKA",
+  authDomain: "noor-islamic-c2880.firebaseapp.com",
+  projectId: "noor-islamic-c2880",
+  storageBucket: "noor-islamic-c2880.firebasestorage.app",
+  messagingSenderId: "525458935146",
+  appId: "1:525458935146:web:22785d4fe33c3ba465e913",
+  measurementId: "G-Q1CB8M2CBZ"
 };
+
+const app = initializeApp(firebaseConfig);
+export const auth = getAuth(app);
+export const googleProvider = new GoogleAuthProvider();
