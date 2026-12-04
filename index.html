@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NOOR — Your Islamic companion: Quran, prayer times, hadith and duas." />
+  <title>NOOR — The Islamic Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-mark">۞</div>
+      <p class="eyebrow">YOUR ISLAMIC COMPANION</p>
+      <h1>NOOR</h1>
+      <p class="muted">আলোয় ফিরুন, প্রতিদিন</p>
+      <div class="auth-tabs">
+        <button class="tab active" data-tab="login">Login</button>
+        <button class="tab" data-tab="register">Sign Up</button>
+      </div>
+      <form id="login-form" class="auth-form">
+        <label>User ID / Email<input id="login-email" type="email" placeholder="আপনার ইমেইল" required></label>
+        <label>Password<input id="login-password" type="password" placeholder="পাসওয়ার্ড" required></label>
+        <button class="gold-btn" type="submit">LOGIN</button>
+        <button class="text-btn" type="button" id="forgot-btn">Forgot password?</button>
+      </form>
+      <form id="register-form" class="auth-form hidden">
+        <label>Your name<input id="reg-name" type="text" placeholder="আপনার নাম" required></label>
+        <label>Email address<input id="reg-email" type="email" placeholder="name@example.com" required></label>
+        <label>Create password<input id="reg-password" type="password" minlength="6" placeholder="কমপক্ষে ৬ অক্ষর" required></label>
+        <button class="gold-btn" type="submit">CREATE ACCOUNT</button>
+        <p class="tiny muted">Google / phone OTP চালু করতে README-তে Firebase সেটআপ দেখুন।</p>
+        <button class="outline-btn" type="button" id="google-btn">Continue with Google</button>
+      </form>
+      <p id="auth-message" class="message" aria-live="polite"></p>
+      <p class="tiny muted">Continue করলে আপনি সাইটের ব্যবহারের শর্তে সম্মত হচ্ছেন।</p>
+    </div>
+  </div>
+
+  <div id="app" class="hidden">
+    <header class="topbar">
+      <a class="logo" href="#home"><span>۞</span> NOOR</a>
+      <nav>
+        <a href="#prayer">নামাজ</a><a href="#quran">কুরআন</a><a href="#hadith">হাদিস</a><a href="#duas">দোয়া</a>
+      </nav>
+      <div class="user-tools"><span id="welcome-user">Assalamu Alaikum</span><button id="logout-btn" class="small-outline">Logout</button></div>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+          <h2>আল্লাহর স্মরণেই<br><em>অন্তরের প্রশান্তি</em></h2>
+          <p class="muted">কুরআন, হাদিস, দোয়া ও দৈনন্দিন ইবাদতের সঙ্গী।</p>
+          <a href="#quran" class="gold-btn inline-btn">কুরআন পড়ুন <span>→</span></a>
+        </div>
+        <div class="hero-art" role="img" aria-label="Islamic geometric ornament">
+          <div class="ornament">۞</div><div class="hero-quote">اقْرَأْ<br><small>পড়ুন আপনার রবের নামে</small></div>
+        </div>
+      </section>
+
+      <section id="prayer" class="section">
+        <div class="section-heading"><div><p class="eyebrow">DAILY WORSHIP</p><h2>আজকের নামাজের সময়</h2></div><span id="today-date" class="muted"></span></div>
+        <div class="location-row"><label>শহর <input id="city-input" value="Dhaka"></label><label>দেশ <input id="country-input" value="Bangladesh"></label><button id="load-prayers" class="gold-btn">সময় দেখুন</button></div>
+        <p id="next-prayer" class="next-prayer">নামাজের সময় লোড হচ্ছে...</p>
+        <div id="prayer-grid" class="prayer-grid"></div>
+        <p class="tiny muted">নামাজের সময় AlAdhan API থেকে হিসাবপদ্ধতি অনুযায়ী আসে। স্থানীয় মসজিদের সময়ের সঙ্গে মিলিয়ে নিন।</p>
+      </section>
+
+      <section class="feature-strip">
+        <a href="#quran" class="feature"><span>📖</span><b>আল-কুরআন</b><small>১১৪টি সূরা</small></a>
+        <a href="#hadith" class="feature"><span>📚</span><b>হাদিস</b><small>হাদিসের গ্রন্থসমূহ</small></a>
+        <a href="#duas" class="feature"><span>🤲</span><b>দোয়া ও আজকার</b><small>দৈনন্দিন দোয়া</small></a>
+        <a href="#tasbih" class="feature"><span>📿</span><b>তাসবিহ</b><small>ডিজিটাল কাউন্টার</small></a>
+      </section>
+
+      <section id="quran" class="section">
+        <div class="section-heading"><div><p class="eyebrow">THE HOLY QURAN</p><h2>আল-কুরআন</h2><p class="muted">১১৪টি সূরা • আরবি আয়াত • বাংলা অর্থ</p></div></div>
+        <div class="search-row"><input id="surah-search" placeholder="সূরার নাম বা নম্বর দিয়ে খুঁজুন..."><button id="load-surahs" class="gold-btn">সূরা লোড করুন</button></div>
+        <div id="surah-list" class="surah-list"><div class="loading">সূরার তালিকা লোড করতে উপরের বাটনে চাপ দিন।</div></div>
+        <div id="surah-reader" class="reader hidden"></div>
+      </section>
+
+      <section id="hadith" class="section">
+        <div class="section-heading"><div><p class="eyebrow">PROPHETIC TRADITIONS</p><h2>হাদিস সংগ্রহ</h2><p class="muted">গ্রন্থ, অধ্যায় ও হাদিস নম্বর দিয়ে অনুসন্ধান করুন।</p></div></div>
+        <div class="search-row"><select id="hadith-book"><option value="sahih-bukhari">সহিহ বুখারি</option><option value="sahih-muslim">সহিহ মুসলিম</option><option value="al-tirmidhi">জামে আত-তিরমিজি</option><option value="abu-dawood">সুনানে আবু দাউদ</option><option value="nasai">সুনানে নাসাঈ</option><option value="ibn-e-majah">সুনানে ইবনে মাজাহ</option></select><input id="hadith-query" placeholder="হাদিস নম্বর (যেমন ১)"><button id="search-hadith" class="gold-btn">খুঁজুন</button></div>
+        <div id="hadith-results" class="stack"><div class="info-card">হাদিসের সম্পূর্ণ সংগ্রহ নির্ভরযোগ্য API/ডেটাসেট থেকে সংযুক্ত করতে হবে। README-তে API সেটআপ ও অনুবাদের সীমাবদ্ধতা দেওয়া আছে।</div></div>
+      </section>
+
+      <section id="duas" class="section">
+        <div class="section-heading"><div><p class="eyebrow">SUPPLICATIONS</p><h2>দোয়া ও আজকার</h2><p class="muted">প্রতিদিনের প্রয়োজনীয় নির্বাচিত দোয়া।</p></div></div>
+        <div class="search-row"><input id="dua-search" placeholder="দোয়া খুঁজুন..."></div>
+        <div id="dua-list" class="dua-grid"></div>
+        <p class="tiny muted">এটি প্রাথমিক নির্বাচিত সংগ্রহ; “ইসলামের সব দোয়া” বলে কোনো একক সম্পূর্ণ তালিকা নেই। আরও দোয়া যাচাইকৃত সূত্রসহ যুক্ত করা যাবে।</p>
+      </section>
+
+      <section id="tasbih" class="section tasbih-section">
+        <p class="eyebrow">DIGITAL TASBIH</p><h2>ডিজিটাল তাসবিহ</h2>
+        <div class="tasbih-count" id="tasbih-count">0</div>
+        <div><button id="tasbih-plus" class="gold-btn">তাসবিহ +</button> <button id="tasbih-reset" class="small-outline">Reset</button></div>
+      </section>
+    </main>
+    <footer>NOOR <span>•</span> আল্লাহ আমাদের সঠিক জ্ঞান ও আমলের তাওফিক দিন।</footer>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
