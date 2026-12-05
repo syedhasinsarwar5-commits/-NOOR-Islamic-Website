@@ -22,7 +22,12 @@
       </div>
       <form id="login-form" class="auth-form">
         <label>User ID / Email<input id="login-email" type="email" placeholder="আপনার ইমেইল" required></label>
-        <label>Password<input id="login-password" type="password" placeholder="পাসওয়ার্ড" required></label>
+        <label>Password
+  <span class="password-wrap">
+    <input id="login-password" type="password" placeholder="পাসওয়ার্ড" required>
+    <button type="button" class="password-toggle" data-target="login-password">👁</button>
+  </span>
+</label>
         <button class="gold-btn" type="submit">LOGIN</button>
         <button class="text-btn" type="button" id="forgot-btn">Forgot password?</button>
       </form>
