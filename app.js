@@ -147,3 +147,19 @@ $("dua-search").addEventListener("input",renderDuas);
 $("tasbih-plus").addEventListener("click",()=>{$("tasbih-count").textContent=++tasbih;});
 $("tasbih-reset").addEventListener("click",()=>{tasbih=0;$("tasbih-count").textContent=tasbih;});
 if(demoMode){$("auth-screen").classList.remove("hidden");$("login-form").addEventListener("submit",e=>{e.preventDefault();authMsg("এটি Preview mode। Firebase সেটআপ করলে বাস্তব লগইন হবে।");});}
+
+document.querySelectorAll(".password-toggle").forEach(button => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.target);
+
+    if (!input) return;
+
+    if (input.type === "password") {
+      input.type = "text";
+      button.textContent = "🙈";
+    } else {
+      input.type = "password";
+      button.textContent = "👁";
+    }
+  });
+});
