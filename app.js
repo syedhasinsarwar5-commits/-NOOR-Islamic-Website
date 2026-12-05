@@ -163,3 +163,23 @@ document.querySelectorAll(".password-toggle").forEach(button => {
     }
   });
 });
+
+const forgotBtn = document.getElementById("forgot-btn");
+
+if (forgotBtn) {
+  forgotBtn.addEventListener("click", async () => {
+    const email = document.getElementById("login-email").value.trim();
+
+    if (!email) {
+      alert("প্রথমে আপনার Gmail বা Email লিখুন।");
+      return;
+    }
+
+    try {
+      await sendPasswordResetEmail(auth, email);
+      alert("আপনার Email-এ Password Reset Link পাঠানো হয়েছে। Inbox চেক করুন।");
+    } catch (error) {
+      alert("সমস্যা হয়েছে: " + error.message);
+    }
+  });
+}
