@@ -1,0 +1,11 @@
+{
+  "name": "NOOR - The Islamic Companion",
+  "short_name": "NOOR",
+  "description": "Your Islamic Companion",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#D4AF37",
+  "orientation": "portrait"
+}
